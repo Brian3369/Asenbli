@@ -1,0 +1,55 @@
+---
+- name: Configurar servidores Ubuntu (actualizar, crear usuario, carpeta, archivo e instalar apps)
+  hosts: servers
+  become: yes
+  tasks:
+
+    - name: Actualizar caché de apt y hacer upgrade
+      apt:
+        update_cache: yes
+        upgrade: dist
+      tags: update
+
+    - name: Asegurar que paquetes necesarios estén presentes (apt-transport, ca-certificates)
+      apt:
+        name:
+          - apt-transport-https
+          - ca-certificates
+        state: present
+        update_cache: yes
+      tags: pre
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        comment: "Usuario itla"
+        shell: /bin/bash
+        create_home: yes
+      tags: user
+
+    - name: Crear carpeta app dentro del home de itla
+      file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: '0755'
+      tags: files
+
+    - name: Crear archivo hola.txt en la carpeta app con mensaje
+      copy:
+        dest: /home/itla/app/hola.txt
+        content: "Hola desde {{ inventory_hostname }}\n"
+        owner: itla
+        group: itla
+        mode: '0644'
+      tags: files
+
+    - name: Instalar cowsay y htop
+      apt:
+        name:
+          - cowsay
+          - htop
+        state: present
+        update_cache: yes
+      tags: packages

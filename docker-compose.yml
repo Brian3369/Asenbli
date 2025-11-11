@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  ubuntu1:
+    build: .
+    image: ubuntu-ssh:ansible
+    container_name: ubuntu1
+    hostname: ubuntu1
+    ports:
+      - "2221:22"
+
+  ubuntu2:
+    image: ubuntu-ssh:ansible
+    container_name: ubuntu2
+    hostname: ubuntu2
+    ports:
+      - "2222:22"
+
+  ubuntu3:
+    image: ubuntu-ssh:ansible
+    container_name: ubuntu3
+    hostname: ubuntu3
+    ports:
+      - "2223:22"
+
+  ubuntu4:
+    image: ubuntu-ssh:ansible
+    container_name: ubuntu4
+    hostname: ubuntu4
+    ports:
+      - "2224:22"
+
+  ubuntu5:
+    image: ubuntu-ssh:ansible
+    container_name: ubuntu5
+    hostname: ubuntu5
+    ports:
+      - "2225:22"
